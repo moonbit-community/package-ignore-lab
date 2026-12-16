@@ -86,7 +86,7 @@ parent/                      # 父包；Git 布局见上表
 
 **“配置写在哪个文件”与“成员能否位于根目录之外”是两项独立规则。** Dart 和 npm 都在包的 manifest 中声明 workspace，但 Dart 拒绝 `../child`，npm 可以从 workspace 根显式选中它。pnpm 使用独立的 `pnpm-workspace.yaml`，也能从根显式选中 `../child`。
 
-这组测试使用 parent、child 两个**兄弟目录**，与前面的嵌套包打包实验分开：[Dart](tests/workspace-paths/dart.md)、[npm](tests/workspace-paths/npm.md)、[pnpm](tests/workspace-paths/pnpm.md)。它们验证从 parent 执行命令能否选中外部成员，不据此推断在 child 内运行命令也会自动找到兄弟目录 parent 中的 workspace，更不把它当成外部成员 ignore 继承的测试。
+这组测试使用 parent、child 两个**兄弟目录**，与前面的嵌套包打包实验分开：[Dart](tests/workspace-paths/dart.md)、[npm](tests/workspace-paths/npm.md)、[pnpm](tests/workspace-paths/pnpm.md)、[MoonBit](tests/workspace-paths/mooncake.md)。MoonBit 的对照只改 `moon.work`：加入 `../child` 后，从 parent 运行 `moon check` 也会生成 child 的接口文件。它们验证从 parent 执行命令能否选中外部成员，不据此推断在 child 内运行命令也会自动找到兄弟目录 parent 中的 workspace，更不把它当成外部成员 ignore 继承的测试。
 
 声明示例、Cargo/Go 对照及官方来源见 [workspace 模型说明](docs/workspace-models.md)。
 
@@ -116,13 +116,15 @@ npm install --global npm@latest pnpm@latest
 
 ```bash
 ./scripts/test.sh
+# 或只比较四种工具如何处理兄弟目录：
+scrut test tests/workspace-paths
 # 或只运行一个文档：
 scrut test tests/with-git/dart.md
 scrut test tests/without-git/dart.md
 scrut test tests/child-git/dart.md
 ```
 
-Scrut 就是负责执行和比较 Markdown 的工具，无需额外的 fixture DSL。创建目录和文件的 shell 命令都在测试文档里；共用的 [environment.sh](scripts/environment.sh) 只配置临时缓存、隔离 Git 全局配置和启用 shell 错误检查。
+Scrut 就是负责执行和比较 Markdown 的工具，无需额外的 fixture DSL。创建目录和文件的 shell 命令都在测试文档里；共用的 [environment.sh](scripts/environment.sh) 只配置临时缓存、隔离 Git 全局配置和启用 shell 错误检查。请让 Scrut 使用 Git 仓库之外的临时目录；[无 Git 对照](tests/without-git/mooncake.md)会检查这一前提。
 
 要调查工具升级后的差异，可生成旁边的 `.md.new` 文件，不覆盖已有预期：
 
