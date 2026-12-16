@@ -122,12 +122,14 @@ $ cd ..
 
 ## 子包有空 .npmignore 时
 
+pnpm 12.3.4（macOS）列出 `.npmignore` 自身，12.29.0（Linux CI）不列出。Scrut 的 `(?)` 仅允许这一行缺省，仍严格检查其他文件。
+
 ```scrut
 $ : > .npmignore
 > pnpm pack --dry-run --json | jq '[.files[].path] | sort'
 [
   ".env",
-  ".npmignore",
+  ".npmignore", (?)
   "child/inside.txt",
   "package.json",
   "public.txt",
@@ -142,7 +144,7 @@ $ printf '!secret.txt\n' > .npmignore
 > pnpm pack --dry-run --json | jq '[.files[].path] | sort'
 [
   ".env",
-  ".npmignore",
+  ".npmignore", (?)
   "child/inside.txt",
   "package.json",
   "public.txt",
@@ -185,7 +187,7 @@ $ cd ..
 > pnpm pack --dry-run --json | jq '[.files[].path] | sort'
 [
   ".env",
-  ".npmignore",
+  ".npmignore", (?)
   "package.json",
   "parent.txt",
   "pnpm-workspace.yaml",

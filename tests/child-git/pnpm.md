@@ -150,13 +150,15 @@ $ printf '/secret.txt\n' > ../.npmignore
 
 ## 父规则 /child：父包清单
 
+pnpm 12.3.4（macOS）列出 `.npmignore` 自身，12.29.0（Linux CI）不列出。Scrut 的 `(?)` 仅允许这一行缺省，仍严格检查其他文件。
+
 ```scrut
 $ cd ..
 > printf '/child\n' > .npmignore
 > pnpm pack --dry-run --json | jq '[.files[].path] | sort'
 [
   ".env",
-  ".npmignore",
+  ".npmignore", (?)
   "package.json",
   "parent.txt",
   "pnpm-workspace.yaml",
