@@ -27,6 +27,15 @@ parent/                   # 父包，没有 Git 仓库
 $ source "$TESTDIR/../../scripts/environment.sh"
 ```
 
+## 确认临时目录不在其他仓库内
+
+若 `TMPDIR` 位于已有仓库内，Git 的搜索上限可能让下面的 Git 断言通过，但 Mooncake 仍可能继承父规则。先取消该上限做一次独立检查；若失败，请把临时目录移到仓库外。
+
+```scrut {fail_fast: true}
+$ env -u GIT_CEILING_DIRECTORIES git rev-parse --git-dir 2>/dev/null
+[128]
+```
+
 ## 创建目录，进入父包
 
 ```scrut

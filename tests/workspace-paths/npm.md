@@ -46,13 +46,14 @@ $ cat > ../child/package.json <<'EOF'
 
 ## 从 workspace 根目录枚举成员
 
-用 `--json` 显式选择 JSON，保留完整输出；不安装依赖，也不访问包注册表。
+同时查询名称和版本，保留完整 JSON；不安装依赖，也不访问包注册表。单字段 `npm pkg get name --workspaces --json` 的输出曾有两种形状：[原测试](https://github.com/peter-jerry-ye/package-ignore-lab/blob/4854f80/tests/workspace-paths/npm.md)记录的是 `{"child":{"name":"child"}}`，npm 11.17.0 返回 `{"child":"child"}`。二者都识别了外部成员。
 
 ```scrut
-$ npm pkg get name --workspaces --json
+$ npm pkg get name version --workspaces --json
 {
   "child": {
-    "name": "child"
+    "name": "child",
+    "version": "1.0.0"
   }
 }
 ```

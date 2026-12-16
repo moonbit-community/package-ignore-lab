@@ -5,16 +5,17 @@
 | Dart pub | `pubspec.yaml` 的 `workspace`；成员声明 `resolution: workspace` | 不可以，成员必须是声明目录的子目录 | [Scrut](../tests/workspace-paths/dart.md)、[官方诊断](https://dart.dev/tools/diagnostics/workspace_value_not_subdirectory) |
 | npm | `package.json` 的 `workspaces` | 可以：从根目录枚举会识别外部成员 | [Scrut](../tests/workspace-paths/npm.md)、[声明文档](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/#workspaces) |
 | pnpm | 独立的 `pnpm-workspace.yaml` 的 `packages` | 可以：从根目录枚举会识别外部成员 | [Scrut](../tests/workspace-paths/pnpm.md)、[配置文档](https://pnpm.io/settings#packages) |
+| MoonBit | 独立的 `moon.work` 的 `members` | 可以：从根目录运行 `moon check` 会为外部成员生成接口文件 | [Scrut 对照](../tests/workspace-paths/mooncake.md) |
 | Cargo | `Cargo.toml` 的 `[workspace]`；允许没有 `[package]` 的 virtual manifest | 可以；外部成员可用 `package.workspace` 指回 workspace 根目录 | [Cargo workspace 文档](https://doc.rust-lang.org/cargo/reference/workspaces.html#the-members-and-exclude-fields)、[成员的 workspace 字段](https://doc.rust-lang.org/cargo/reference/manifest.html#the-workspace-field) |
 | Go | 独立的 `go.work` 的 `use` | 可以；官方示例就有 `../othermod`，也接受绝对路径 | [Go Modules Reference](https://go.dev/ref/mod#go-work-file-use) |
 
 因此，按声明位置分类，Dart/npm 更接近 Cargo，pnpm 更接近 Go；但 **“写在 manifest 里”不意味着成员必须位于该目录内**，Cargo/npm 就是反例。应分别讨论声明文件、成员路径限制、workspace 的查找方式，以及打包时 ignore 的边界。
 
-上表前三项有自动执行的最小测试。Cargo/Go 的结论引用官方文档，本仓库没有为它们增加工具安装或 CI 测试。
+上表前四项有自动执行的最小测试。Cargo/Go 的结论引用官方文档，本仓库没有为它们增加工具安装或 CI 测试。
 
 ## 外部成员和自动发现不是同一件事
 
-这三个测试从 `parent` 执行命令。即使 `parent` 声明了 `../child`，也不能据此断言从 `child` 执行命令会自动知道兄弟目录中的 workspace。
+这四个测试从 `parent` 执行命令。即使 `parent` 声明了 `../child`，也不能据此断言从 `child` 执行命令会自动知道兄弟目录中的 workspace。
 
 Cargo 为这种布局提供显式的 `package.workspace` 字段。Go 默认向上找 `go.work`，也可以通过 `GOWORK` 指定它；这解释了为什么“允许外部成员”不等于“任意目录都能自动找到同一个 workspace”。[Cargo 文档](https://doc.rust-lang.org/cargo/reference/manifest.html#the-workspace-field)、[Go workspace 模式](https://go.dev/ref/mod#workspaces)
 
